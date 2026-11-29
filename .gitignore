@@ -1,0 +1,52 @@
+# ===== Secrets and local config (never commit) =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ===== Python / FastAPI =====
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# ===== Node / Angular =====
+node_modules/
+frontend/**/dist/
+frontend/**/.angular/
+frontend/**/out-tsc/
+frontend/**/coverage/
+npm-debug.log*
+yarn-error.log*
+.npm/
+
+# ===== Database and local data =====
+*.mdf
+*.ldf
+*.bak
+*.sqlite
+*.sqlite3
+
+# ===== Logs and temp files =====
+*.log
+logs/
+*.tmp
+*.swp
+
+# ===== Editors and OS =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

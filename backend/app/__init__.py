@@ -1,0 +1,1 @@
+"""ShopAI backend application."""

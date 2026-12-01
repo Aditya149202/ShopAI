@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from app.config import settings
 from app.database import Base, SessionLocal, engine
 from app.models import Order, OrderItem, Product, User
+from app.routers import auth_router, product_router
 from app.seed_data import seed_products
 
 
@@ -38,7 +39,13 @@ async def validation_exception_handler(
     request: Request,
     exc: RequestValidationError,
 ) -> JSONResponse:
-    message = exc.errors()[0].get("msg", "Invalid request") if exc.errors() else "Invalid request"
+    message = "Invalid request"
+    errors = exc.errors()
+    if errors:
+        first = errors[0]
+        field = ".".join(str(part) for part in first.get("loc", ()) if part not in ("body", "query", "path"))
+        detail = str(first.get("msg", message)).removeprefix("Value error, ")
+        message = f"{field}: {detail}" if field else detail
     return JSONResponse(status_code=400, content={"detail": message})
 
 
@@ -48,3 +55,7 @@ async def unexpected_exception_handler(
     exc: Exception,
 ) -> JSONResponse:
     return JSONResponse(status_code=500, content={"detail": "Internal server error"})
+
+
+app.include_router(auth_router.router)
+app.include_router(product_router.router)

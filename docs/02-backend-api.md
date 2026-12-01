@@ -30,6 +30,7 @@ Used in Phases 1 to 4. Authentication details are in `03-auth.md`, AI details in
 |---|---|---|---|---|
 | POST | /api/auth/register | No | Register a new user (name, email, password) | 201 |
 | POST | /api/auth/login | No | Validate credentials, return token and user details | 200 |
+| GET | /api/auth/me | Yes | Return the logged-in user's details (used to test tokens and restore the session after a page refresh) | 200 |
 | GET | /api/products | No | List all products; optional `category` query parameter | 200 |
 | GET | /api/products/{id} | No | Get one product for the detail page | 200 |
 | POST | /api/order | Yes | Place an order from cart items, shipping address and payment method | 201 |

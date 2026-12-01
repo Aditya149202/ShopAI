@@ -12,8 +12,8 @@ Always attach `00-overview.md`. The files to attach for each phase are listed be
 
 ## Phase 2: Auth and products
 - **Attach:** `02-backend-api.md`, `03-auth.md`
-- **Build:** auth schemas, service and router, `get_current_user`, product schemas, service and router (list, category filter, by id).
-- **Done when:** register, login, products and product by id work in Swagger; a protected route returns 401 without a token; a tampered token is rejected.
+- **Build:** auth schemas, service and router (register, login, `GET /api/auth/me`), `get_current_user`, product schemas, service and router (list, category filter, by id).
+- **Done when:** register, login, products and product by id work in Swagger; `/api/auth/me` returns the user with a valid token and 401 without a token or with a tampered one.
 
 ## Phase 3: Orders
 - **Attach:** `02-backend-api.md`

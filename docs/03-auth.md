@@ -27,7 +27,8 @@ This replaces the `demo-token-{userId}` token from the original LLD with signed 
 - Protected requests send `Authorization: Bearer {jwt}`.
 - `get_current_user` in `dependencies.py` decodes the token with PyJWT, enforcing the HS256 algorithm and the expiry, then loads the user from SQL Server by `sub`.
 - Return 401 if the header is missing, the token is malformed, invalid or expired, or the user no longer exists.
-- Protected endpoints: POST /api/order, GET /api/order, PATCH /api/order/{id}/cancel, POST /api/chat.
+- Protected endpoints: GET /api/auth/me, POST /api/order, GET /api/order, PATCH /api/order/{id}/cancel, POST /api/chat.
+- `GET /api/auth/me` returns the current user. It is the first protected route, so Phase 2 can test valid, missing, tampered and expired tokens, and the frontend can use it to restore a session.
 
 ## Frontend behaviour
 

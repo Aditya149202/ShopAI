@@ -43,6 +43,8 @@ Used in Phases 1 to 4. Authentication details are in `03-auth.md`, AI details in
 ## Business rules
 
 - **Placing an order:** validate each product id and quantity, load prices from the database, calculate the total, create the Order with status Pending and its OrderItems in one transaction, return the order.
+- **Order request body:** `items` (list of `product_id` and `quantity`, quantity 1 to 100, repeated products are merged), `shipping_address` (text) and `payment_method` (exactly one of: Cash on Delivery, Credit/Debit Card (demo), UPI (demo)). Prices and totals are never accepted from the client.
+- **Order response:** `id`, `total_amount`, `shipping_address`, `payment_method`, `status`, `order_date` (UTC with a trailing Z) and `items` (`id`, `product_id`, `product_name`, `quantity`, `price`). An unknown product id returns 400.
 - **Cancelling an order:** allowed only when the order belongs to the user and its status is Pending. Cancelled or Confirmed orders return 400. An order owned by another user returns 403. A missing order returns 404.
 - **Registering:** reject a duplicate email with 400. Validate name, email format and a minimum password length of 8.
 - **Payment methods accepted:** Cash on Delivery, Credit/Debit Card (demo), UPI (demo). No real payment processing.

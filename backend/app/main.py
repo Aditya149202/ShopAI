@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from app.config import settings
 from app.database import Base, SessionLocal, engine
 from app.models import Order, OrderItem, Product, User
-from app.routers import auth_router, product_router
+from app.routers import auth_router, order_router, product_router
 from app.seed_data import seed_products
 
 
@@ -59,3 +59,4 @@ async def unexpected_exception_handler(
 
 app.include_router(auth_router.router)
 app.include_router(product_router.router)
+app.include_router(order_router.router)

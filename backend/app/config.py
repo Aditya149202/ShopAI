@@ -3,7 +3,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     database_url: str
-    ai_gateway_base_url: str
+    ai_gateway_base_url: str = ""
     ai_gateway_api_key: str = ""
     ai_model: str = "gpt-4o-mini"
     ai_timeout_seconds: float = 20

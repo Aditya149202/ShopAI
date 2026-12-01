@@ -11,6 +11,7 @@ from app.schemas.order import (
     OrderResponse,
     PlaceOrderRequest,
 )
+from app.schemas.chat import ChatHistoryMessage, ChatRequest, ChatResponse
 
 __all__ = [
     "LoginRequest",
@@ -22,4 +23,7 @@ __all__ = [
     "OrderItemResponse",
     "OrderResponse",
     "PlaceOrderRequest",
+    "ChatHistoryMessage",
+    "ChatRequest",
+    "ChatResponse",
 ]

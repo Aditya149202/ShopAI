@@ -9,6 +9,7 @@ from app.config import settings
 from app.database import Base, SessionLocal, engine
 from app.models import Order, OrderItem, Product, User
 from app.routers.auth_router import router as auth_router
+from app.routers.chat_router import router as chat_router
 from app.routers.product_router import router as product_router
 from app.routers.order_router import router as order_router
 from app.seed_data import seed_products
@@ -30,6 +31,7 @@ app = FastAPI(title="ShopAI API", lifespan=lifespan)
 app.include_router(auth_router)
 app.include_router(product_router)
 app.include_router(order_router)
+app.include_router(chat_router)
 
 app.add_middleware(
     CORSMiddleware,

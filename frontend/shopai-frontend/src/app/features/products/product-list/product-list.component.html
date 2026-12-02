@@ -1,0 +1,31 @@
+<h1>Products</h1>
+
+<div class="chip-row">
+  <button type="button" class="chip" [class.chip-active]="!selectedCategory" (click)="selectCategory(null)">
+    All
+  </button>
+  @for (category of categories; track category) {
+    <button
+      type="button"
+      class="chip"
+      [class.chip-active]="selectedCategory === category"
+      (click)="selectCategory(category)"
+    >
+      {{ category }}
+    </button>
+  }
+</div>
+
+@if (loading) {
+  <p class="state-message">Loading products...</p>
+} @else if (errorMessage) {
+  <div class="alert alert-error">{{ errorMessage }}</div>
+} @else if (products.length === 0) {
+  <p class="state-message">No products found in this category.</p>
+} @else {
+  <div class="product-grid">
+    @for (product of products; track product.id) {
+      <app-product-card [product]="product" />
+    }
+  </div>
+}

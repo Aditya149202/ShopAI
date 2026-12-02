@@ -1,0 +1,24 @@
+<article class="product-card">
+  <a [routerLink]="['/products', product.id]" class="image-link">
+    @if (product.image_url) {
+      <img [src]="product.image_url" [alt]="product.name" loading="lazy" />
+    } @else {
+      <div class="image-placeholder">No image</div>
+    }
+  </a>
+
+  <div class="card-body">
+    <span class="category">{{ product.category }}</span>
+    <h3 class="name">
+      <a [routerLink]="['/products', product.id]">{{ product.name }}</a>
+    </h3>
+    <p class="description">{{ product.description }}</p>
+
+    <div class="card-footer">
+      <span class="price">{{ product.price | currency: 'USD' }}</span>
+      <button type="button" class="btn btn-primary btn-small" (click)="addToCart()">
+        {{ added ? 'Added' : 'Add to Cart' }}
+      </button>
+    </div>
+  </div>
+</article>

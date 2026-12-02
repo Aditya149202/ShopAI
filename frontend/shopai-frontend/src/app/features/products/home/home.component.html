@@ -1,0 +1,29 @@
+<section class="hero">
+  <h1>Shop smarter with ShopAI</h1>
+  <p>Browse the catalog and let our AI assistant help you choose.</p>
+  <a class="btn btn-primary" routerLink="/products">Shop all products</a>
+</section>
+
+@if (loading) {
+  <p class="state-message">Loading products...</p>
+} @else if (errorMessage) {
+  <div class="alert alert-error">{{ errorMessage }}</div>
+} @else {
+  <section>
+    <h2>Shop by category</h2>
+    <div class="chip-row">
+      @for (category of categories; track category) {
+        <a class="chip" routerLink="/products" [queryParams]="{ category: category }">{{ category }}</a>
+      }
+    </div>
+  </section>
+
+  <section>
+    <h2>Featured products</h2>
+    <div class="product-grid">
+      @for (product of featured; track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  </section>
+}

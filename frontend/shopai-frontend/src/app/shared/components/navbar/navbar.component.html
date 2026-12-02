@@ -1,0 +1,28 @@
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="logo" routerLink="/">Shop<span>AI</span></a>
+
+    <nav class="nav-links">
+      <a routerLink="/products" routerLinkActive="active">Products</a>
+      <a routerLink="/orders" routerLinkActive="active">Orders</a>
+      <a routerLink="/ai-chat" routerLinkActive="active">AI Assistant</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="cart-link" routerLink="/cart" aria-label="Cart">
+        Cart
+        @if ((cart.count$ | async); as count) {
+          <span class="badge">{{ count }}</span>
+        }
+      </a>
+
+      @if (auth.user$ | async; as user) {
+        <span class="user-name">Hi, {{ user.name }}</span>
+        <button type="button" class="btn btn-outline btn-small" (click)="logout()">Logout</button>
+      } @else {
+        <a class="btn btn-outline btn-small" routerLink="/login">Login</a>
+        <a class="btn btn-primary btn-small" routerLink="/register">Register</a>
+      }
+    </div>
+  </div>
+</header>

@@ -1,0 +1,15 @@
+<article class="product-card">
+  <a class="product-link" [routerLink]="['/products', product.id]">
+    @if (product.image_url) {
+      <img class="product-image" [src]="product.image_url" [alt]="product.name">
+    } @else {
+      <div class="image-placeholder" aria-hidden="true">ShopAI</div>
+    }
+    <div class="product-info">
+      <span class="category">{{ product.category }}</span>
+      <h2>{{ product.name }}</h2>
+      <p class="description">{{ product.description }}</p>
+      <span class="price">{{ product.price | currency }}</span>
+    </div>
+  </a>
+</article>

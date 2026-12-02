@@ -1,0 +1,14 @@
+.category-filter {
+  display: grid;
+  min-width: 200px;
+  gap: 0.35rem;
+  color: #555;
+}
+
+.page-heading {
+  margin-bottom: 0;
+}
+
+.state-message button {
+  margin-left: 0.5rem;
+}

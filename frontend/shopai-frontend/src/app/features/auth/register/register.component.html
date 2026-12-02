@@ -1,0 +1,47 @@
+<section class="form-card">
+  @if (registered()) {
+    <h1>Account created</h1>
+    <p class="state-message success" role="status">Your ShopAI account is ready.</p>
+    <a class="button login-link" routerLink="/login">Sign in</a>
+  } @else {
+    <h1>Create your account</h1>
+    <p>Join ShopAI to get started.</p>
+
+    @if (errorMessage()) {
+      <p class="state-message error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label class="form-field">
+        <span>Name</span>
+        <input type="text" formControlName="name" autocomplete="name" maxlength="100">
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <span class="field-error">Name is required and must be at most 100 characters.</span>
+        }
+      </label>
+
+      <label class="form-field">
+        <span>Email</span>
+        <input type="email" formControlName="email" autocomplete="email">
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <span class="field-error">Enter a valid email address.</span>
+        }
+      </label>
+
+      <label class="form-field">
+        <span>Password</span>
+        <input type="password" formControlName="password" autocomplete="new-password">
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <span class="field-error">Password must be at least 8 characters.</span>
+        }
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Creating account…' : 'Create account' }}
+        </button>
+      </div>
+    </form>
+    <p class="form-footer">Already registered? <a routerLink="/login">Sign in</a></p>
+  }
+</section>

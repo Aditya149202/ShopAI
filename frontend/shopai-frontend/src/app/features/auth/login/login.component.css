@@ -1,0 +1,9 @@
+:host {
+  display: block;
+  padding: 0 1rem;
+}
+
+.form-footer {
+  margin: 1.5rem 0 0;
+  text-align: center;
+}

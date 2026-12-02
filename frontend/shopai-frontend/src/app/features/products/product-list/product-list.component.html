@@ -1,0 +1,35 @@
+<section class="page-shell">
+  <div class="toolbar">
+    <h1 class="page-heading">Products</h1>
+    <label class="category-filter">
+      <span>Category</span>
+      <select
+        class="filter-select"
+        [value]="selectedCategory()"
+        (change)="onCategoryChange($event)"
+      >
+        <option value="">All categories</option>
+        @for (category of categories(); track category) {
+          <option [value]="category">{{ category }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  @if (loading()) {
+    <p role="status">Loading products…</p>
+  } @else if (errorMessage()) {
+    <p class="state-message error" role="alert">
+      {{ errorMessage() }}
+      <button type="button" (click)="loadProducts()">Try again</button>
+    </p>
+  } @else if (products().length === 0) {
+    <p class="state-message empty">No products found in this category.</p>
+  } @else {
+    <div class="product-grid">
+      @for (product of products(); track product.id) {
+        <app-product-card [product]="product"></app-product-card>
+      }
+    </div>
+  }
+</section>

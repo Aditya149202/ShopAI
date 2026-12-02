@@ -1,0 +1,50 @@
+<section class="hero page-shell">
+  <div>
+    <p class="eyebrow">Welcome to ShopAI</p>
+    <h1>Find something you'll love.</h1>
+    <p>Browse our products and discover your next favorite.</p>
+    <a class="button" routerLink="/products">Browse products</a>
+  </div>
+</section>
+
+<section class="page-shell">
+  <h2 class="section-title">Shop by category</h2>
+  @if (loading()) {
+    <p role="status">Loading categories…</p>
+  } @else if (errorMessage()) {
+    <p class="state-message error" role="alert">{{ errorMessage() }}</p>
+  } @else if (categories().length === 0) {
+    <p class="state-message empty">Categories will appear when products are available.</p>
+  } @else {
+    <div class="category-list">
+      @for (category of categories(); track category) {
+        <a class="category-link" [routerLink]="['/products']" [queryParams]="{ category }">
+          {{ category }}
+        </a>
+      }
+    </div>
+  }
+</section>
+
+<section class="page-shell featured">
+  <div class="section-heading">
+    <h2 class="section-title">Featured products</h2>
+    <a routerLink="/products">View all</a>
+  </div>
+  @if (loading()) {
+    <p role="status">Loading products…</p>
+  } @else if (errorMessage()) {
+    <p class="state-message error" role="alert">
+      {{ errorMessage() }}
+      <button type="button" (click)="loadProducts()">Try again</button>
+    </p>
+  } @else if (products().length === 0) {
+    <p class="state-message empty">No products are available yet.</p>
+  } @else {
+    <div class="product-grid">
+      @for (product of products(); track product.id) {
+        <app-product-card [product]="product"></app-product-card>
+      }
+    </div>
+  }
+</section>

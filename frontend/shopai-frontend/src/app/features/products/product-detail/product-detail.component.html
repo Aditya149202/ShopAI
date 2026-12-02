@@ -1,0 +1,28 @@
+<section class="page-shell">
+  <a class="back-link" routerLink="/products">← Back to products</a>
+
+  @if (loading()) {
+    <p role="status">Loading product…</p>
+  } @else if (errorMessage()) {
+    <p class="state-message error" role="alert">
+      {{ errorMessage() }}
+      @if (errorMessage() !== 'This product could not be found.' && errorMessage() !== 'The product id is invalid.') {
+        <button type="button" (click)="loadProduct()">Try again</button>
+      }
+    </p>
+  } @else if (product(); as product) {
+    <article class="product-detail">
+      @if (product.image_url) {
+        <img class="detail-image" [src]="product.image_url" [alt]="product.name">
+      } @else {
+        <div class="detail-placeholder" aria-hidden="true">ShopAI</div>
+      }
+      <div class="detail-content">
+        <span class="category">{{ product.category }}</span>
+        <h1>{{ product.name }}</h1>
+        <p class="price">{{ product.price | currency }}</p>
+        <p class="description">{{ product.description }}</p>
+      </div>
+    </article>
+  }
+</section>

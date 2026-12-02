@@ -1,0 +1,15 @@
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" routerLink="/" aria-label="ShopAI home">ShopAI</a>
+    <div class="nav-links">
+      <a routerLink="/products" routerLinkActive="active">Products</a>
+      @if (user$ | async; as user) {
+        <span class="user-name">Hi, {{ user.name }}</span>
+        <button class="logout-button" type="button" (click)="logout()">Log out</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active">Log in</a>
+        <a class="register-link" routerLink="/register" routerLinkActive="active">Register</a>
+      }
+    </div>
+  </nav>
+</header>

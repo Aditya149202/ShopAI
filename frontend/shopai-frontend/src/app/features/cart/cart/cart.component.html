@@ -1,0 +1,57 @@
+<section class="page-shell">
+  <h1 class="page-heading">Your cart</h1>
+
+  @if (items$ | async; as items) {
+    @if (items.length === 0) {
+      <p class="state-message empty">Your cart is empty.</p>
+      <a class="button" routerLink="/products">Browse products</a>
+    } @else {
+      <div class="cart-layout">
+        <div class="cart-items">
+          @for (item of items; track item.product.id) {
+            <article class="cart-item">
+              @if (item.product.image_url) {
+                <img [src]="item.product.image_url" [alt]="item.product.name">
+              } @else {
+                <div class="item-placeholder" aria-hidden="true">ShopAI</div>
+              }
+              <div class="item-details">
+                <a [routerLink]="['/products', item.product.id]">
+                  {{ item.product.name }}
+                </a>
+                <span>{{ item.product.price | currency }} each</span>
+                <strong>Subtotal: {{ subtotal(item) | currency }}</strong>
+                <div class="quantity-controls" [attr.aria-label]="'Quantity for ' + item.product.name">
+                  <button
+                    type="button"
+                    [disabled]="item.quantity === 1"
+                    [attr.aria-label]="'Decrease ' + item.product.name + ' quantity'"
+                    (click)="updateQuantity(item, item.quantity - 1)"
+                  >−</button>
+                  <span>{{ item.quantity }}</span>
+                  <button
+                    type="button"
+                    [attr.aria-label]="'Increase ' + item.product.name + ' quantity'"
+                    (click)="updateQuantity(item, item.quantity + 1)"
+                  >+</button>
+                </div>
+                <button
+                  class="remove-button"
+                  type="button"
+                  (click)="removeProduct(item.product.id)"
+                >Remove</button>
+              </div>
+            </article>
+          }
+        </div>
+
+        <aside class="cart-summary">
+          <h2>Order summary</h2>
+          <p><span>Items ({{ totalQuantity(items) }})</span><strong>{{ total(items) | currency }}</strong></p>
+          <p class="summary-total"><span>Total</span><strong>{{ total(items) | currency }}</strong></p>
+          <a class="button checkout-button" routerLink="/checkout">Proceed to checkout</a>
+        </aside>
+      </div>
+    }
+  }
+</section>

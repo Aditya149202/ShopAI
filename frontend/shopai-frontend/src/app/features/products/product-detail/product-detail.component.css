@@ -54,6 +54,10 @@
   line-height: 1.7;
 }
 
+.cart-message {
+  color: #176138;
+}
+
 .state-message button {
   margin-left: 0.5rem;
 }

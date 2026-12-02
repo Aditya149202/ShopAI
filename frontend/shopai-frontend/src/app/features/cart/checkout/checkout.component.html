@@ -1,0 +1,100 @@
+<section class="page-shell">
+  @if (successOrderId(); as orderId) {
+    <div class="success-card">
+      <h1>Order placed successfully</h1>
+      <p>Thank you for your purchase. Your order number is <strong>#{{ orderId }}</strong>.</p>
+      <div class="success-actions">
+        <a class="button" routerLink="/orders">View your orders</a>
+        <a routerLink="/products">Continue shopping</a>
+      </div>
+    </div>
+  } @else {
+    <h1 class="page-heading">Checkout</h1>
+
+    @if (errorMessage()) {
+      <p class="state-message error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    @if (items$ | async; as items) {
+      @if (items.length === 0) {
+        <p class="state-message empty">Your cart is empty.</p>
+        <a class="button" routerLink="/products">Browse products</a>
+      } @else {
+        <div class="checkout-layout">
+          <form class="form-card checkout-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+            <h2>Shipping information</h2>
+
+            <label class="form-field">
+              <span>Full name</span>
+              <input formControlName="full_name" autocomplete="name">
+              @if (form.controls.full_name.touched && form.controls.full_name.invalid) {
+                <span class="field-error">Enter your full name.</span>
+              }
+            </label>
+
+            <label class="form-field">
+              <span>Address line</span>
+              <input formControlName="address_line" autocomplete="street-address">
+              @if (form.controls.address_line.touched && form.controls.address_line.invalid) {
+                <span class="field-error">Enter your address.</span>
+              }
+            </label>
+
+            <div class="form-row">
+              <label class="form-field">
+                <span>City</span>
+                <input formControlName="city" autocomplete="address-level2">
+                @if (form.controls.city.touched && form.controls.city.invalid) {
+                  <span class="field-error">Enter your city.</span>
+                }
+              </label>
+
+              <label class="form-field">
+                <span>Postal code</span>
+                <input formControlName="postal_code" autocomplete="postal-code">
+                @if (form.controls.postal_code.touched && form.controls.postal_code.invalid) {
+                  <span class="field-error">Enter your postal code.</span>
+                }
+              </label>
+            </div>
+
+            <label class="form-field">
+              <span>Phone</span>
+              <input type="tel" formControlName="phone" autocomplete="tel">
+              @if (form.controls.phone.touched && form.controls.phone.invalid) {
+                <span class="field-error">Enter a valid phone number.</span>
+              }
+            </label>
+
+            <label class="form-field">
+              <span>Payment method</span>
+              <select formControlName="payment_method">
+                @for (method of paymentMethods; track method) {
+                  <option [value]="method">{{ method }}</option>
+                }
+              </select>
+            </label>
+
+            <button type="submit" [disabled]="submitting()">
+              {{ submitting() ? 'Placing order…' : 'Place order' }}
+            </button>
+          </form>
+
+          <aside class="order-summary">
+            <h2>Order summary</h2>
+            @for (item of items; track item.product.id) {
+              <p>
+                <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                <strong>{{ item.product.price * item.quantity | currency }}</strong>
+              </p>
+            }
+            <p class="summary-total">
+              <span>Total</span>
+              <strong>{{ total(items) | currency }}</strong>
+            </p>
+          </aside>
+        </div>
+      }
+    }
+  }
+</section>

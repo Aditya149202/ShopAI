@@ -3,7 +3,14 @@
     <a class="brand" routerLink="/" aria-label="ShopAI home">ShopAI</a>
     <div class="nav-links">
       <a routerLink="/products" routerLinkActive="active">Products</a>
+      <a class="cart-link" routerLink="/cart" routerLinkActive="active">
+        Cart
+        <span class="cart-count" aria-label="Items in cart">
+          {{ cartItemCount$ | async }}
+        </span>
+      </a>
       @if (user$ | async; as user) {
+        <a routerLink="/orders" routerLinkActive="active">Orders</a>
         <span class="user-name">Hi, {{ user.name }}</span>
         <button class="logout-button" type="button" (click)="logout()">Log out</button>
       } @else {

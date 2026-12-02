@@ -22,6 +22,10 @@
         <h1>{{ product.name }}</h1>
         <p class="price">{{ product.price | currency }}</p>
         <p class="description">{{ product.description }}</p>
+        <button type="button" (click)="addToCart()">Add to cart</button>
+        @if (cartMessage()) {
+          <p class="cart-message" role="status">{{ cartMessage() }}</p>
+        }
       </div>
     </article>
   }

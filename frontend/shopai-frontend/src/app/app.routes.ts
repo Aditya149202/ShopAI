@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -39,6 +40,32 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/products/product-detail/product-detail.component').then(
         (module) => module.ProductDetailComponent,
+      ),
+  },
+  {
+    path: 'cart',
+    title: 'Shopping cart | ShopAI',
+    loadComponent: () =>
+      import('./features/cart/cart/cart.component').then(
+        (module) => module.CartComponent,
+      ),
+  },
+  {
+    path: 'checkout',
+    title: 'Checkout | ShopAI',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/cart/checkout/checkout.component').then(
+        (module) => module.CheckoutComponent,
+      ),
+  },
+  {
+    path: 'orders',
+    title: 'Your orders | ShopAI',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/orders/order-list/order-list.component').then(
+        (module) => module.OrderListComponent,
       ),
   },
   {

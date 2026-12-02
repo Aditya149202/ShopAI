@@ -1,0 +1,59 @@
+<section class="page-shell">
+  <h1 class="page-heading">Your orders</h1>
+
+  @if (cancelErrorMessage()) {
+    <p class="state-message error" role="alert">{{ cancelErrorMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <p role="status">Loading your orders…</p>
+  } @else if (errorMessage()) {
+    <p class="state-message error" role="alert">
+      {{ errorMessage() }}
+      <button type="button" (click)="loadOrders()">Try again</button>
+    </p>
+  } @else if (orders().length === 0) {
+    <p class="state-message empty">You have not placed any orders yet.</p>
+  } @else {
+    <div class="orders-list">
+      @for (order of orders(); track order.id) {
+        <article class="order-card">
+          <header class="order-header">
+            <div>
+              <h2>Order #{{ order.id }}</h2>
+              <p>Placed {{ order.order_date | date: 'medium' }}</p>
+            </div>
+            <span class="status-badge" [class.cancelled]="order.status === 'Cancelled'">
+              {{ order.status }}
+            </span>
+          </header>
+
+          <ul class="order-items">
+            @for (item of order.items; track item.id) {
+              <li>
+                <span>{{ item.product_name }} × {{ item.quantity }}</span>
+                <strong>{{ item.price * item.quantity | currency }}</strong>
+              </li>
+            }
+          </ul>
+
+          <div class="order-footer">
+            <span>{{ order.payment_method }}</span>
+            <strong>Total: {{ order.total_amount | currency }}</strong>
+          </div>
+
+          @if (order.status === 'Pending') {
+            <button
+              class="cancel-button"
+              type="button"
+              [disabled]="cancellingOrderId() !== null"
+              (click)="cancelOrder(order.id)"
+            >
+              {{ cancellingOrderId() === order.id ? 'Cancelling…' : 'Cancel order' }}
+            </button>
+          }
+        </article>
+      }
+    </div>
+  }
+</section>

@@ -36,6 +36,25 @@
   font-weight: 700;
 }
 
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cart-count {
+  display: inline-grid;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.25rem;
+  place-items: center;
+  border-radius: 999px;
+  color: #fff;
+  background: #1769aa;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
 .user-name {
   color: #555;
 }

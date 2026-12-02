@@ -1,0 +1,68 @@
+<h1>My Orders</h1>
+
+@if (loading) {
+  <p class="state-message">Loading your orders...</p>
+} @else if (errorMessage) {
+  <div class="alert alert-error">{{ errorMessage }}</div>
+  <button type="button" class="btn btn-outline" (click)="loadOrders()">Try again</button>
+} @else if (orders.length === 0) {
+  <div class="state-message">
+    <p>You have not placed any orders yet.</p>
+    <a class="btn btn-primary" routerLink="/products">Start shopping</a>
+  </div>
+} @else {
+  @if (actionError) {
+    <div class="alert alert-error">{{ actionError }}</div>
+  }
+
+  @for (order of orders; track order.id) {
+    <article class="order-card">
+      <header class="order-header">
+        <div>
+          <span class="order-id">Order #{{ order.id }}</span>
+          <span class="order-date">{{ order.order_date | date: 'medium' }}</span>
+        </div>
+        <app-order-status-badge [status]="order.status" />
+      </header>
+
+      <table class="order-items">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th class="num">Qty</th>
+            <th class="num">Price</th>
+            <th class="num">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of order.items; track item.id) {
+            <tr>
+              <td>
+                <a [routerLink]="['/products', item.product_id]">{{ item.product_name }}</a>
+              </td>
+              <td class="num">{{ item.quantity }}</td>
+              <td class="num">{{ item.price | currency: 'USD' }}</td>
+              <td class="num">{{ item.price * item.quantity | currency: 'USD' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <footer class="order-footer">
+        <div class="order-meta">
+          <p><strong>Ship to:</strong> {{ order.shipping_address }}</p>
+          <p><strong>Payment:</strong> {{ order.payment_method }}</p>
+        </div>
+        <div class="order-actions">
+          <span class="order-total">Total: {{ order.total_amount | currency: 'USD' }}</span>
+          @if (order.status === 'Pending') {
+            <button type="button" class="btn btn-outline btn-small"
+              [disabled]="cancellingId !== null" (click)="cancel(order)">
+              {{ cancellingId === order.id ? 'Cancelling...' : 'Cancel order' }}
+            </button>
+          }
+        </div>
+      </footer>
+    </article>
+  }
+}

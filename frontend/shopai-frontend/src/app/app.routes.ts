@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 
-// Routes for /checkout, /orders, /ai-chat, /recommendations and /compare are added in Phases 6 and 7.
+import { authGuard } from './core/guards/auth.guard';
+
+// Routes for /ai-chat, /recommendations and /compare are added in Phase 7.
 export const routes: Routes = [
   {
     path: '',
@@ -27,6 +29,22 @@ export const routes: Routes = [
       import('./features/products/product-detail/product-detail.component').then(
         (m) => m.ProductDetailComponent,
       ),
+  },
+  {
+    path: 'cart',
+    loadComponent: () => import('./features/cart/cart/cart.component').then((m) => m.CartComponent),
+  },
+  {
+    path: 'checkout',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/cart/checkout/checkout.component').then((m) => m.CheckoutComponent),
+  },
+  {
+    path: 'orders',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/orders/order-list/order-list.component').then((m) => m.OrderListComponent),
   },
   { path: '**', redirectTo: '' },
 ];

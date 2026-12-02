@@ -1,0 +1,42 @@
+<section class="page-shell">
+  <h1 class="page-heading">Product recommendations</h1>
+  <p class="intro">
+    Describe what you need, your preferences, and your budget. ShopAI will
+    suggest matching products from the catalog.
+  </p>
+
+  <form class="recommendation-form" (submit)="getRecommendations($event)">
+    <label for="shopping-needs">What are you shopping for?</label>
+    <textarea
+      id="shopping-needs"
+      rows="5"
+      maxlength="1000"
+      [value]="needs()"
+      (input)="setNeeds($event)"
+      placeholder="I need comfortable headphones for commuting under $100."
+      [disabled]="loading()"
+    ></textarea>
+    <button type="submit" [disabled]="loading() || !needs().trim()">
+      {{ loading() ? 'Finding products…' : 'Get recommendations' }}
+    </button>
+  </form>
+
+  @if (loading()) {
+    <p role="status">Looking for products that fit your needs…</p>
+  }
+  @if (errorMessage()) {
+    <p class="state-message error" role="alert">{{ errorMessage() }}</p>
+  }
+  @if (recommendation(); as result) {
+    <section class="result" aria-live="polite">
+      <h2>ShopAI recommends</h2>
+      <p>{{ result.reply }}</p>
+      @if (result.used_fallback) {
+        <p class="fallback-note">
+          The AI service is temporarily unavailable; this is its fallback
+          response.
+        </p>
+      }
+    </section>
+  }
+</section>

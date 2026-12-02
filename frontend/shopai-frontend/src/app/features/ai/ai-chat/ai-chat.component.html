@@ -1,0 +1,46 @@
+<section class="page-shell">
+  <h1 class="page-heading">AI Assistant</h1>
+  <p class="intro">
+    Ask about products, shopping, or your orders. The assistant uses your ShopAI
+    account data to answer order questions.
+  </p>
+
+  <div class="conversation" aria-live="polite">
+    @if (messages$ | async; as messages) {
+      @if (messages.length === 0) {
+        <p class="state-message empty">
+          Start a conversation with the ShopAI shopping assistant.
+        </p>
+      }
+      @for (message of messages; track $index) {
+        <article class="message" [class.user-message]="message.role === 'user'">
+          <strong>{{ message.role === 'user' ? 'You' : 'ShopAI' }}</strong>
+          <p>{{ message.content }}</p>
+        </article>
+      }
+    }
+    @if (loading()) {
+      <p role="status">ShopAI is thinking…</p>
+    }
+  </div>
+
+  @if (errorMessage()) {
+    <p class="state-message error" role="alert">{{ errorMessage() }}</p>
+  }
+
+  <form class="message-form" (submit)="send($event)">
+    <label for="chat-message">Your message</label>
+    <textarea
+      id="chat-message"
+      rows="3"
+      maxlength="1000"
+      [value]="draft()"
+      (input)="setDraft($event)"
+      placeholder="For example: Can you help me find a laptop for work?"
+      [disabled]="loading()"
+    ></textarea>
+    <button type="submit" [disabled]="loading() || !draft().trim()">
+      Send message
+    </button>
+  </form>
+</section>

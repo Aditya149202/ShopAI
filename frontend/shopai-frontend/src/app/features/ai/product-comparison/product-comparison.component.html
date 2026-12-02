@@ -1,0 +1,64 @@
+<section class="page-shell">
+  <h1 class="page-heading">Compare products</h1>
+  <p class="intro">Choose two or three products for an AI-powered comparison.</p>
+
+  @if (loadingProducts()) {
+    <p role="status">Loading products…</p>
+  } @else if (productsErrorMessage()) {
+    <p class="state-message error" role="alert">
+      {{ productsErrorMessage() }}
+      <button type="button" (click)="loadProducts()">Try again</button>
+    </p>
+  } @else if (products().length === 0) {
+    <p class="state-message empty">There are no products to compare.</p>
+  } @else {
+    <div class="product-options">
+      @for (product of products(); track product.id) {
+        <label class="product-option">
+          <input
+            type="checkbox"
+            [checked]="selectedProductIds().includes(product.id)"
+            [disabled]="
+              !selectedProductIds().includes(product.id) &&
+              selectedProductIds().length >= 3
+            "
+            (change)="toggleProduct(product.id)"
+          />
+          <span>
+            <strong>{{ product.name }}</strong>
+            <small>{{ product.category }} · {{ product.price | currency }}</small>
+          </span>
+        </label>
+      }
+    </div>
+    <p class="selection-count" aria-live="polite">
+      {{ selectedProductIds().length }} of 2–3 products selected
+    </p>
+    <button
+      type="button"
+      (click)="compareProducts()"
+      [disabled]="selectedProductIds().length < 2 || loadingComparison()"
+    >
+      {{ loadingComparison() ? 'Comparing…' : 'Compare selected products' }}
+    </button>
+  }
+
+  @if (loadingComparison()) {
+    <p role="status">Comparing product features and prices…</p>
+  }
+  @if (errorMessage()) {
+    <p class="state-message error" role="alert">{{ errorMessage() }}</p>
+  }
+  @if (comparison(); as result) {
+    <section class="result" aria-live="polite">
+      <h2>Comparison</h2>
+      <p>{{ result.reply }}</p>
+      @if (result.used_fallback) {
+        <p class="fallback-note">
+          The AI service is temporarily unavailable; this is its fallback
+          response.
+        </p>
+      }
+    </section>
+  }
+</section>

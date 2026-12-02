@@ -69,6 +69,49 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'ai-chat',
+    title: 'AI Assistant | ShopAI',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/ai/ai-chat/ai-chat.component').then(
+        (module) => module.AiChatComponent,
+      ),
+  },
+  {
+    path: 'recommendations',
+    title: 'Product recommendations | ShopAI',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/ai/recommendations/recommendations.component').then(
+        (module) => module.RecommendationsComponent,
+      ),
+  },
+  {
+    path: 'compare',
+    title: 'Compare products | ShopAI',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import(
+        './features/ai/product-comparison/product-comparison.component'
+      ).then((module) => module.ProductComparisonComponent),
+  },
+  {
+    path: 'prompt-demo',
+    title: 'AI prompt examples | ShopAI',
+    loadComponent: () =>
+      import('./features/ai/prompt-demo/prompt-demo.component').then(
+        (module) => module.PromptDemoComponent,
+      ),
+  },
+  {
+    path: 'how-it-works',
+    title: 'How ShopAI works | ShopAI',
+    loadComponent: () =>
+      import('./features/ai/how-it-works/how-it-works.component').then(
+        (module) => module.HowItWorksComponent,
+      ),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

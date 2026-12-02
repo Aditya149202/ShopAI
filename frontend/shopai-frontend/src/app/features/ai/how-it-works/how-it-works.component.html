@@ -1,0 +1,44 @@
+<section class="page-shell">
+  <h1 class="page-heading">How ShopAI works</h1>
+  <p class="intro">
+    ShopAI connects the storefront to its backend, product database and AI
+    assistant while keeping account and order actions under backend control.
+  </p>
+
+  <ol class="flow-list">
+    <li>
+      <h2>Browse in the Angular storefront</h2>
+      <p>
+        The frontend loads product information from the ShopAI API and keeps
+        shopping cart and chat state in shared services.
+      </p>
+    </li>
+    <li>
+      <h2>FastAPI handles requests</h2>
+      <p>
+        The backend validates requests, authenticates protected actions and
+        applies business rules before accessing data.
+      </p>
+    </li>
+    <li>
+      <h2>SQL Server stores ShopAI data</h2>
+      <p>
+        The backend uses the database for products, customer accounts and
+        orders, including the signed-in customer's order history.
+      </p>
+    </li>
+    <li>
+      <h2>The AI gateway helps with chat</h2>
+      <p>
+        For chat requests, the backend sends relevant product and authorized
+        order context to the configured AI gateway. It validates any requested
+        order action before it is performed.
+      </p>
+    </li>
+  </ol>
+
+  <p class="note">
+    The assistant only knows the information supplied for a request. Payments
+    and order changes are handled by the ShopAI backend, not by the AI model.
+  </p>
+</section>

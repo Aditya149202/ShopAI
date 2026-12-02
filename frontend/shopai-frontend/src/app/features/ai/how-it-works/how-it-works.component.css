@@ -1,0 +1,53 @@
+.intro {
+  max-width: 760px;
+  color: #555;
+}
+
+.flow-list {
+  display: grid;
+  gap: 1rem;
+  max-width: 850px;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: flow;
+}
+
+.flow-list li {
+  position: relative;
+  padding: 1rem 1rem 1rem 3.5rem;
+  border: 1px solid #e4e6e8;
+  border-radius: 8px;
+  counter-increment: flow;
+}
+
+.flow-list li::before {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #1769aa;
+  content: counter(flow);
+}
+
+.flow-list h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+.flow-list p {
+  margin: 0;
+  color: #555;
+}
+
+.note {
+  max-width: 850px;
+  padding: 1rem;
+  border-radius: 6px;
+  background: #f5f6f7;
+}

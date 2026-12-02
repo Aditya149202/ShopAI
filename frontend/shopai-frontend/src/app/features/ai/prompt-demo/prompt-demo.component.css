@@ -1,0 +1,33 @@
+.intro {
+  max-width: 760px;
+  color: #555;
+}
+
+.prompt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.prompt-card {
+  padding: 1.2rem;
+  border: 1px solid #e4e6e8;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.prompt-card h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.prompt-card p {
+  color: #555;
+}
+
+.prompt-card blockquote {
+  margin: 1rem 0 0;
+  padding-left: 0.8rem;
+  border-left: 3px solid #1769aa;
+}
